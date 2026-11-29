@@ -169,7 +169,8 @@ Regardless of file or partition, this is the setup process:
   
   If you want a swap file, and it doesn't already exist, you should
   create it now - run the following command, setting the size
-  appropriately for your usecase.  (8GB should be enough for everything)
+  appropriately for your usecase.  (2GB should be more than enough
+  for most people.)
 
     `fallocate -l [size] /swapfile`
 
