@@ -22,7 +22,7 @@ Table of contents
 Section 1 - Basic system navigation
 Section 2 - Editing text files
 Section 3 - Setting up networking access
-Section 4 - Enabling swap space and ZRAM
+Section 4 - Enabling swap space
 Section 5 - How to use pacman, for users of other distros
 Section 6 - Other questions / help
 Section 7 - Contacting support
@@ -153,8 +153,8 @@ Here's a few cases for how you could do so:
         ensure to chose the network listed under your USB adapter,
         rather than the builtin one.
 
-4. Enabling swap space and ZRAM
-===============================
+4. Enabling swap space
+======================
 
 Enabling swap space is quite easy.
 
@@ -190,37 +190,6 @@ Regardless of file or partition, this is the setup process:
 
 Done!  You've now enabled swap-to-disk, for the current boot, and any future
 boot.
-
-Now, if you would like to enable ZRAM (a RAMDisk that compresses its
-contents, and can be swapped to), it's a little more involved, but is mostly
-the same process as above.  ZRAM is faster than swap-to-disk, but it involves
-spending CPU time to compress the RAM.  It's up to you if this is a
-worthwhile tradeoff.  If you aren't doing CPU-intensive workloads, but more
-RAM-intensive ones, it may be.
-  This process is mostly the same as it is shown on the Arch Wiki, here
-  https://wiki.archlinux.org/title/Zram
-  If you would like more info about ZRAM, you can view that page.
-
-  1. Create and edit[2] the file '/etc/modules-load.d/zram.conf'.
-     Place the word 'zram' in it.
-  2. Save and quit the file[2].
-  3. Create and edit the file '/etc/udev/rules.d/99-zram.rules'.
-
-     It may be helpful to do this over SSH from another machine, or via
-     a graphical terminal app on your Wii, so that you can copy-paste it.
-
-     Place the following line into it.  It should all be one line.
-     Remove the '\'s, those simply mean that this line continues to the next
-     within this help document.
-       ACTION=="add", KERNEL=="zram0", ATTR{comp_algorithm}="zstd", \
-       ATTR{disksize}="64M", RUN="/usr/bin/mkswap -U clear /dev/%k", \
-       TAG+="systemd"
-  4. Save and quit the file, after making sure that you typed it correctly.
-  5. Follow step 3 through 5 of the above guide for swap-to-disk, to
-     enable it in '/etc/fstab'.  Do not try to enable it yet, as the device
-     does not exist.
-  6. Reboot your Wii for the changes to take effect.  If you run `swapon`
-     with no parameters, you should now see '/dev/zram0' listed in it.
 
 5. How to use pacman, for users of other distros
 ================================================
