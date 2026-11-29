@@ -130,8 +130,8 @@ Here's a few cases for how you could do so:
         
         Here's how you would do it under `nmtui`.
         1.  Start `nmtui`.
-        2.  Chose 'Activate a connection'.
-        3.  Chose your WiFi network, under the Wi-Fi section.
+        2.  Choose 'Activate a connection'.
+        3.  Choose your WiFi network, under the Wi-Fi section.
             Don't see anything?  Try pressing 'ESC' on your keyboard a few
             times to exit out of `nmtui`, then try starting it back up again.
             Still don't see it?  Contact support[6].
@@ -150,7 +150,7 @@ Here's a few cases for how you could do so:
 
   - Connection via USB WiFi (DHCP or static)
         Follow the above guides, but while connecting to the WiFi,
-        ensure to chose the network listed under your USB adapter,
+        ensure to choose the network listed under your USB adapter,
         rather than the builtin one.
 
 4. Enabling swap space
@@ -169,7 +169,7 @@ Regardless of file or partition, this is the setup process:
   
   If you want a swap file, and it doesn't already exist, you should
   create it now - run the following command, setting the size
-  appropriately for your usecase.  (2GB should be more than enough
+  appropriately for your use case.  (2GB should be more than enough
   for most people.)
 
     `fallocate -l [size] /swapfile`
@@ -196,7 +196,7 @@ boot.
 ================================================
 
 This will mainly be geared towards users of Debian/Ubuntu-based distros,
-as that's by far the most common usecase.
+as that's by far the most common background new users are coming from.
 
 Cheat sheet of the important stuff:
 -S = Sync ("I'll be doing something from from the internet", prefix like
@@ -205,13 +205,13 @@ Cheat sheet of the important stuff:
   -u = Upgrade installed packages (like `apt upgrade`), cannot be
        used together with -s or -c
   -s [package name] = Search for [package name] in the repos (like `apt search`)
-  -c = Remove outdated files from downloaded packages chache (like a "safer"
-                                                              `apt clean`)
+  -c = Remove outdated files from downloaded packages cache (like a "safer"
+                                                            `apt clean`)
     -c = Also remove cache of currently installed packages (like `apt clean`)
   [package name] = Install [package name] (like apt install)
 -R = Remove ("I will be removing something", prefix like apt purge/remove)
   -n = Don't save config files (like apt purge instead of apt remove)
-  -s = Recursive (removes now-orphaned dependencies, like apt purege/remove --autoremove)
+  -s = Recursive (removes now-orphaned dependencies, like apt purge/remove --autoremove)
   -c = Cascade (removes anything that depends on the targets, recursively)
   [package name] = Remove [package name]
 -U = Install packages locally
