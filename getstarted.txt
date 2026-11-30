@@ -22,7 +22,7 @@ Table of contents
 Section 1 - Basic system navigation
 Section 2 - Editing text files
 Section 3 - Setting up networking access
-Section 4 - Enabling swap space and ZRAM
+Section 4 - Enabling swap space
 Section 5 - How to use pacman, for users of other distros
 Section 6 - Other questions / help
 Section 7 - Contacting support
@@ -130,8 +130,8 @@ Here's a few cases for how you could do so:
         
         Here's how you would do it under `nmtui`.
         1.  Start `nmtui`.
-        2.  Chose 'Activate a connection'.
-        3.  Chose your WiFi network, under the Wi-Fi section.
+        2.  Choose 'Activate a connection'.
+        3.  Choose your WiFi network, under the Wi-Fi section.
             Don't see anything?  Try pressing 'ESC' on your keyboard a few
             times to exit out of `nmtui`, then try starting it back up again.
             Still don't see it?  Contact support[6].
@@ -150,11 +150,11 @@ Here's a few cases for how you could do so:
 
   - Connection via USB WiFi (DHCP or static)
         Follow the above guides, but while connecting to the WiFi,
-        ensure to chose the network listed under your USB adapter,
+        ensure to choose the network listed under your USB adapter,
         rather than the builtin one.
 
-4. Enabling swap space and ZRAM
-===============================
+4. Enabling swap space
+======================
 
 Enabling swap space is quite easy.
 
@@ -169,7 +169,8 @@ Regardless of file or partition, this is the setup process:
   
   If you want a swap file, and it doesn't already exist, you should
   create it now - run the following command, setting the size
-  appropriately for your usecase.  (8GB should be enough for everything)
+  appropriately for your use case.  (2GB should be more than enough
+  for most people.)
 
     `fallocate -l [size] /swapfile`
 
@@ -191,42 +192,11 @@ Regardless of file or partition, this is the setup process:
 Done!  You've now enabled swap-to-disk, for the current boot, and any future
 boot.
 
-Now, if you would like to enable ZRAM (a RAMDisk that compresses its
-contents, and can be swapped to), it's a little more involved, but is mostly
-the same process as above.  ZRAM is faster than swap-to-disk, but it involves
-spending CPU time to compress the RAM.  It's up to you if this is a
-worthwhile tradeoff.  If you aren't doing CPU-intensive workloads, but more
-RAM-intensive ones, it may be.
-  This process is mostly the same as it is shown on the Arch Wiki, here
-  https://wiki.archlinux.org/title/Zram
-  If you would like more info about ZRAM, you can view that page.
-
-  1. Create and edit[2] the file '/etc/modules-load.d/zram.conf'.
-     Place the word 'zram' in it.
-  2. Save and quit the file[2].
-  3. Create and edit the file '/etc/udev/rules.d/99-zram.rules'.
-
-     It may be helpful to do this over SSH from another machine, or via
-     a graphical terminal app on your Wii, so that you can copy-paste it.
-
-     Place the following line into it.  It should all be one line.
-     Remove the '\'s, those simply mean that this line continues to the next
-     within this help document.
-       ACTION=="add", KERNEL=="zram0", ATTR{comp_algorithm}="zstd", \
-       ATTR{disksize}="64M", RUN="/usr/bin/mkswap -U clear /dev/%k", \
-       TAG+="systemd"
-  4. Save and quit the file, after making sure that you typed it correctly.
-  5. Follow step 3 through 5 of the above guide for swap-to-disk, to
-     enable it in '/etc/fstab'.  Do not try to enable it yet, as the device
-     does not exist.
-  6. Reboot your Wii for the changes to take effect.  If you run `swapon`
-     with no parameters, you should now see '/dev/zram0' listed in it.
-
 5. How to use pacman, for users of other distros
 ================================================
 
 This will mainly be geared towards users of Debian/Ubuntu-based distros,
-as that's by far the most common usecase.
+as that's by far the most common background new users are coming from.
 
 Cheat sheet of the important stuff:
 -S = Sync ("I'll be doing something from from the internet", prefix like
@@ -235,13 +205,13 @@ Cheat sheet of the important stuff:
   -u = Upgrade installed packages (like `apt upgrade`), cannot be
        used together with -s or -c
   -s [package name] = Search for [package name] in the repos (like `apt search`)
-  -c = Remove outdated files from downloaded packages chache (like a "safer"
-                                                              `apt clean`)
+  -c = Remove outdated files from downloaded packages cache (like a "safer"
+                                                            `apt clean`)
     -c = Also remove cache of currently installed packages (like `apt clean`)
   [package name] = Install [package name] (like apt install)
 -R = Remove ("I will be removing something", prefix like apt purge/remove)
   -n = Don't save config files (like apt purge instead of apt remove)
-  -s = Recursive (removes now-orphaned dependencies, like apt purege/remove --autoremove)
+  -s = Recursive (removes now-orphaned dependencies, like apt purge/remove --autoremove)
   -c = Cascade (removes anything that depends on the targets, recursively)
   [package name] = Remove [package name]
 -U = Install packages locally
